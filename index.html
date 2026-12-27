@@ -1,0 +1,1144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>India Global Exports</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:FILL@1&icon_names=flight&display=block" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;background:#02050a;color:#fff;
+ font-family:Inter,Arial,sans-serif;overflow-x:hidden
+}
+a{color:inherit;text-decoration:none}
+
+/* NAVIGATION */
+#NavBar{
+ position:fixed;top:0;left:0;width:100%;z-index:100;
+ padding:25px 5%;
+ background:linear-gradient(#000b,transparent);
+}
+#NavBar div{display:flex;gap:35px;flex-wrap:wrap}
+#NavBar a{
+ font-size:12px;font-weight:800;letter-spacing:2px;
+ transition:color .3s
+}
+#NavBar a:hover{color:#68d6ff}
+
+/* HERO CUBE */
+#heroSection{
+ height:400vh;
+ position:relative;
+}
+#heroStage{
+ position:sticky;top:0;
+ height:100vh;height:100svh;
+ overflow:hidden;
+ perspective:1600px;
+ background:#02050a;
+}
+#heroCube{
+ position:absolute;
+ width:100%;height:100%;
+ left:0;top:0;
+ transform-style:preserve-3d;
+ transform-origin:center center;
+ will-change:transform;
+}
+.hero-face{
+ position:absolute;
+ inset:0;
+ width:100%;height:100%;
+ overflow:hidden;
+ backface-visibility:hidden;
+ -webkit-backface-visibility:hidden;
+}
+.hero-face img{
+ width:100%;height:100%;
+ object-fit:cover;
+ display:block;
+}
+.hero-face:after{
+ content:"";
+ position:absolute;inset:0;
+ background:
+  linear-gradient(90deg,#0009,transparent 80%),
+  linear-gradient(0deg,#0009,transparent 65%);
+}
+.hero-caption{
+ position:absolute;z-index:4;
+ left:8%;bottom:12%;
+ max-width:650px;
+ pointer-events:none;
+}
+.hero-caption small{
+ color:#75d8ff;letter-spacing:5px;font-weight:800
+}
+.hero-caption h1{
+ font-size:clamp(42px,7vw,92px);
+ line-height:.98;margin:18px 0;letter-spacing:-3px
+}
+.hero-caption p{
+ color:#d0dce8;max-width:480px;line-height:1.8
+}
+#heroFade{
+ position:absolute;inset:0;background:#02050a;
+ opacity:0;pointer-events:none;z-index:5
+}
+
+/* GLOBE JOURNEY */
+#earthSection{
+ position:relative;
+ height:570vh;
+ background:#02050a;
+}
+#earthStage{
+ position:sticky;top:0;
+ height:100vh;height:100svh;
+ overflow:hidden;
+ background:#02050a;
+}
+#earthCanvas{
+ position:absolute;inset:0;
+ width:100%;height:100%;
+}
+#earthCanvas canvas{
+ display:block;width:100%;height:100%;
+ cursor:grab;
+ touch-action:pan-y;
+}
+#earthCanvas canvas:active{cursor:grabbing}
+
+/* AIRPLANE */
+.flight-icon{
+ position:absolute;z-index:8;
+ display:none;pointer-events:none;
+ font-family:'Material Symbols Rounded';
+ font-size:34px;line-height:1;
+ color:white;
+ font-variation-settings:'FILL' 1,'wght' 600,'GRAD' 100,'opsz' 48;
+ text-shadow:0 0 8px #42baff,0 0 24px #168dff;
+ transform-origin:center center;
+ will-change:left,top,transform;
+}
+
+/* COUNTRY LABEL */
+.globe-label{
+ color:#d8f3ff;
+ font-weight:800;
+ letter-spacing:1px;
+ text-shadow:0 0 12px #168dff;
+}
+
+/* COUNTRY POPUP */
+.country-popup{
+ position:absolute;z-index:30;
+ display:none;
+ width:min(430px,calc(100vw - 28px));
+ overflow:hidden;
+ border:1px solid #55bfff99;
+ border-radius:20px;
+ background:#07172bf2;
+ backdrop-filter:blur(20px);
+ box-shadow:0 20px 80px #007bff55;
+}
+.country-popup img{
+ width:100%;
+ height:245px;
+ object-fit:cover;
+ display:block;
+}
+.country-popup-content{padding:20px 22px 24px}
+.country-popup h3{margin:0 0 10px;font-size:23px}
+.country-popup p{
+ margin:0;color:#c1d8e9;
+ font-size:14px;line-height:1.8
+}
+.country-popup button{
+ position:absolute;right:13px;top:13px;
+ border:0;border-radius:50%;width:36px;height:36px;
+ background:#000b;color:white;font-size:23px;cursor:pointer;
+ z-index:2;
+}
+
+/* FULL-WIDTH PRODUCT STORY */
+#storyLayer{
+ position:absolute;inset:0;z-index:12;
+ pointer-events:none;
+}
+.story-card{
+ position:absolute;
+ left:0;right:0;top:0;
+ width:100%;
+ min-height:min(430px,58vh);
+ padding:clamp(25px,5vw,65px);
+ display:grid;
+ grid-template-columns:1.05fr .95fr;
+ align-items:center;
+ gap:clamp(20px,4vw,65px);
+ background:
+  linear-gradient(110deg,#061626f5,#061626e8 55%,#061626d9);
+ border-bottom:1px solid #6dcfff55;
+ box-shadow:0 35px 100px #000b;
+ backdrop-filter:blur(20px);
+ transform:translateY(-110%);
+ opacity:0;
+ transition:
+  transform 1.05s cubic-bezier(.16,1,.3,1),
+  opacity .65s ease;
+}
+.story-card.visible{
+ transform:translateY(0);
+ opacity:1;
+ pointer-events:auto;
+}
+.story-copy{max-width:700px}
+.story-kicker{
+ color:#73d9ff;font-size:11px;
+ font-weight:800;letter-spacing:4px;
+}
+.story-copy h2{
+ font-size:clamp(36px,5.5vw,75px);
+ line-height:.98;letter-spacing:-3px;
+ margin:18px 0;
+}
+.story-copy p{
+ max-width:620px;
+ color:#c0d5e5;
+ line-height:1.9;
+ font-size:clamp(13px,1.2vw,16px);
+}
+.story-meta{
+ margin-top:25px;
+ display:flex;align-items:center;gap:15px;
+}
+.story-meta img{
+ width:75px;height:75px;
+ object-fit:cover;border-radius:13px;
+ border:1px solid #6dcfff55;
+}
+.story-meta strong{display:block;font-size:18px}
+.story-meta span{
+ display:block;color:#7ed5fa;
+ font-size:10px;letter-spacing:1.5px;margin-top:7px
+}
+.story-photo{
+ width:100%;
+ height:clamp(220px,33vw,350px);
+ overflow:hidden;
+ border-radius:20px;
+ border:1px solid #6dcfff55;
+ box-shadow:0 15px 50px #0008;
+}
+.story-photo img{
+ width:100%;height:100%;object-fit:cover;
+ display:block;
+ transform:scale(1.08);
+ transition:transform 1.6s cubic-bezier(.2,.75,.2,1);
+}
+.story-card.visible .story-photo img{transform:scale(1)}
+
+/* SCROLL INDICATOR */
+#scrollHint{
+ position:absolute;z-index:9;
+ bottom:28px;left:50%;transform:translateX(-50%);
+ font-size:10px;letter-spacing:3px;color:#8bbbd5;
+ white-space:nowrap;
+ transition:opacity .4s;
+}
+
+/* PRODUCTS */
+#productsSection{
+ position:relative;z-index:20;
+ padding:130px 5%;
+ background:
+  radial-gradient(ellipse at 50% 0%,#153b5d 0%,transparent 55%),
+  linear-gradient(180deg,#030914,#061321 50%,#02050a);
+}
+.products-heading{
+ max-width:850px;margin:0 auto 75px;text-align:center
+}
+.products-heading small{
+ color:#72d6ff;font-weight:800;letter-spacing:5px
+}
+.products-heading h2{
+ font-size:clamp(48px,8vw,100px);
+ line-height:.92;letter-spacing:-4px;margin:20px 0
+}
+.products-heading p{
+ color:#b3c9dc;line-height:1.9;font-size:16px;
+ max-width:620px;margin:auto
+}
+.product-grid{
+ max-width:1500px;margin:auto;
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:28px
+}
+.product-card{
+ height:620px;position:relative;overflow:hidden;
+ border-radius:26px;border:1px solid #75cfff35;
+ background:#071525;isolation:isolate;
+ opacity:0;transform:translateY(80px) scale(.96);
+ transition:
+  opacity .9s ease,
+  transform 1s cubic-bezier(.2,.75,.2,1),
+  border-color .4s;
+}
+.product-card.show{opacity:1;transform:translateY(0) scale(1)}
+.product-card:hover{border-color:#65d1ff}
+.product-card img{
+ position:absolute;inset:0;width:100%;height:100%;
+ object-fit:cover;z-index:-2;
+ transition:transform 1.2s cubic-bezier(.2,.75,.2,1)
+}
+.product-card:hover img{transform:scale(1.09)}
+.product-card:before{
+ content:"";position:absolute;inset:0;z-index:-1;
+ background:linear-gradient(0deg,#020812 0%,#020812e8 12%,#02081255 48%,transparent 100%)
+}
+.product-number{
+ position:absolute;top:26px;left:29px;
+ font-size:12px;letter-spacing:3px;color:white;font-weight:800
+}
+.product-card-content{
+ position:absolute;left:0;right:0;bottom:0;padding:35px
+}
+.product-card-content small{
+ color:#7bdcff;font-size:11px;letter-spacing:3px;font-weight:800
+}
+.product-card h3{
+ font-size:clamp(32px,4vw,49px);
+ margin:12px 0;letter-spacing:-1.5px
+}
+.product-card p{
+ max-width:440px;font-size:15px;
+ line-height:1.8;color:#d0dfed;margin:0
+}
+.product-tag{
+ display:inline-block;margin-top:20px;padding:10px 15px;
+ border:1px solid #83d8ff70;border-radius:30px;
+ color:#bdeaff;font-size:10px;letter-spacing:2px
+}
+footer{
+ padding:45px 6%;text-align:center;
+ background:#02050a;border-top:1px solid #ffffff15;
+ color:#7894a8;font-size:12px;letter-spacing:1px
+}
+
+@media(max-width:800px){
+ #NavBar{padding:20px 5%}
+ #NavBar div{gap:18px}
+ #NavBar a{font-size:10px}
+ .hero-caption{left:7%;right:7%;bottom:13%}
+ .hero-caption h1{letter-spacing:-2px}
+ .story-card{
+  grid-template-columns:1fr;
+  gap:17px;
+  padding:22px;
+  min-height:0;
+  max-height:78vh;
+  overflow:auto;
+ }
+ .story-copy h2{font-size:36px;margin:10px 0}
+ .story-copy p{font-size:12px;line-height:1.65}
+ .story-photo{height:190px}
+ .story-meta{margin-top:12px}
+ .story-meta img{width:54px;height:54px}
+ .story-meta strong{font-size:15px}
+ #productsSection{padding:85px 17px}
+ .product-grid{grid-template-columns:1fr;gap:19px}
+ .product-card{height:520px}
+ .product-card-content{padding:25px}
+ .products-heading h2{letter-spacing:-2px}
+ .country-popup img{height:210px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+
+<body>
+
+<nav id="NavBar">
+ <div>
+  <a href="#heroSection">HOME</a>
+  <a href="#productsSection">PRODUCTS</a>
+  <a href="#earthSection">COUNTRIES</a>
+  <a href="#productsSection">CONTACT US</a>
+ </div>
+</nav>
+
+<!-- HERO -->
+<section id="heroSection">
+ <div id="heroStage">
+  <div id="heroCube">
+   <div class="hero-face"><img src="assets/mages/onion.webp" alt="Onions"></div>
+   <div class="hero-face"><img src="assets/mages/rice.webp" alt="Rice"></div>
+   <div class="hero-face"><img src="assets/mages/spices.webp" alt="Spices"></div>
+   <div class="hero-face"><img src="assets/mages/dryFruit.webp" alt="Dry fruits"></div>
+  </div>
+
+  <div class="hero-caption">
+    <h1 style="font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;">PSK Trade Exports</h1>
+   <small>INDIA · GLOBAL AGRICULTURAL EXPORTS</small>
+   <h2>Grow Together-Trade Globally</h2>
+   <p>Connecting the richness of Indian agriculture with markets around the globe through quality products and trusted partnerships.</p>
+  </div>
+  <div id="heroFade"></div>
+ </div>
+</section>
+<h1 style="font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif; text-align: center;">Our Premium Products</h1>
+<!-- GLOBE -->
+<section id="earthSection">
+ <div id="earthStage">
+  <div id="earthCanvas"></div>
+
+  <div id="storyLayer">
+   <article class="story-card" id="storyCard">
+    <div class="story-copy">
+     <div class="story-kicker" id="storyKicker">DUBAI · UAE · EXPORT STORY</div>
+     <h2 id="storyTitle">Onions, sourced with care.</h2>
+     <p id="storyDescription"></p>
+     <div class="story-meta">
+      <img id="storyThumb" src="" alt="">
+      <div>
+       <strong id="storyProduct"></strong>
+       <span id="storyDestination"></span>
+      </div>
+     </div>
+    </div>
+    <div class="story-photo">
+     <img id="storyImage" src="" alt="">
+    </div>
+   </article>
+  </div>
+
+  <div id="scrollHint">SCROLL TO EXPLORE THE WORLD ↓</div>
+
+  <aside class="country-popup" id="countryPopup">
+   <button id="closeCountryPopup" aria-label="Close">×</button>
+   <img id="countryPopupImage" src="" alt="Country">
+   <div class="country-popup-content">
+    <h3 id="countryPopupTitle"></h3>
+    <p id="countryPopupText"></p>
+   </div>
+  </aside>
+ </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="productsSection">
+ <div class="products-heading">
+  <small>OUR PRODUCTS</small>
+  <h2>Goodness in<br>every shipment.</h2>
+  <p>Discover our range of carefully selected agricultural products, sourced with care and prepared for dependable global supply.</p>
+ </div>
+
+ <div class="product-grid">
+
+  <article class="product-card">
+   <span class="product-number">01 / 04</span>
+   <img loading="lazy" src="https://images.unsplash.com/photo-1508747703725-719777637510?w=1400&auto=format&fit=crop" alt="Fresh red onions">
+   <div class="product-card-content">
+    <small>FRESH FROM THE FARM</small>
+    <h3>Premium Onions</h3>
+    <p>Carefully selected onions with excellent freshness, quality and export-ready grading.</p>
+    <span class="product-tag">FRESH AGRICULTURAL PRODUCE</span>
+   </div>
+  </article>
+
+  <article class="product-card">
+   <span class="product-number">02 / 04</span>
+   <img loading="lazy" src="https://images.unsplash.com/photo-1586201375761-83865001e31c?w=1400&auto=format&fit=crop" alt="Premium rice">
+   <div class="product-card-content">
+    <small>GRAINED TO PERFECTION</small>
+    <h3>Premium Rice</h3>
+    <p>Quality rice varieties selected for their aroma, texture and consistent cooking quality.</p>
+    <span class="product-tag">INDIAN RICE SELECTION</span>
+   </div>
+  </article>
+
+  <article class="product-card">
+   <span class="product-number">03 / 04</span>
+   <img loading="lazy" src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=1400&auto=format&fit=crop" alt="Indian spices">
+   <div class="product-card-content">
+    <small>THE FLAVOUR OF INDIA</small>
+    <h3>Indian Spices</h3>
+    <p>Rich colours, distinctive aromas and carefully selected spices for kitchens around the world.</p>
+    <span class="product-tag">WHOLE & GROUND SPICES</span>
+   </div>
+  </article>
+
+  <article class="product-card">
+   <span class="product-number">04 / 04</span>
+   <img loading="lazy" src="https://images.unsplash.com/photo-1608797178974-15b35a64ede9?w=1400&auto=format&fit=crop" alt="Dry fruits">
+   <div class="product-card-content">
+    <small>NATURAL GOODNESS</small>
+    <h3>Dry Fruits</h3>
+    <p>A carefully curated selection of nutritious dry fruits, packed to help maintain freshness.</p>
+    <span class="product-tag">NATURAL & NUTRITIOUS</span>
+   </div>
+  </article>
+
+ </div>
+</section>
+
+<footer>INDIA · GLOBAL AGRICULTURAL EXPORTS</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+
+<script>
+/* =========================================
+   SMOOTH HERO CUBE
+========================================= */
+(function(){
+ const section=document.getElementById('heroSection');
+ const stage=document.getElementById('heroStage');
+ const cube=document.getElementById('heroCube');
+ const fade=document.getElementById('heroFade');
+ const faces=[...cube.querySelectorAll('.hero-face')];
+
+ let radius=0;
+ let currentRotation=0;
+
+ function layout(){
+  const width=stage.clientWidth;
+  radius=width/2;
+  faces.forEach((face,i)=>{
+   face.style.transform=
+    `rotateY(${i*90}deg) translateZ(${radius}px)`;
+  });
+ }
+
+ function update(){
+  const maxScroll=section.offsetHeight-stage.clientHeight;
+  const progress=Math.max(0,Math.min(1,
+   -section.getBoundingClientRect().top/Math.max(1,maxScroll)
+  ));
+
+  const targetRotation=progress*360;
+  currentRotation+=(targetRotation-currentRotation)*.14;
+
+  const exit=Math.max(0,Math.min(1,(progress-.88)/.12));
+
+  cube.style.transform=
+   `translateZ(${-radius}px) rotateY(${-currentRotation}deg)`;
+
+  fade.style.opacity=exit;
+  requestAnimationFrame(update);
+ }
+
+ window.addEventListener('resize',layout);
+ layout();
+ requestAnimationFrame(update);
+})();
+
+/* =========================================
+   GLOBE EXPERIENCE
+========================================= */
+(function(){
+ const host=document.getElementById('earthCanvas');
+ const stage=document.getElementById('earthStage');
+ const section=document.getElementById('earthSection');
+
+ if(!window.THREE){
+  host.innerHTML='<p style="padding:30px">Globe requires an internet connection.</p>';
+  return;
+ }
+
+ const scene=new THREE.Scene();
+ scene.background=new THREE.Color(0x02050a);
+
+ const camera=new THREE.PerspectiveCamera(38,1,.01,100);
+ camera.position.set(0,0,3.8);
+
+ const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+ renderer.outputColorSpace=THREE.SRGBColorSpace;
+ host.replaceChildren(renderer.domElement);
+
+ scene.add(new THREE.AmbientLight(0x8abfff,.9));
+
+ const light=new THREE.PointLight(0x269aff,2.3,12);
+ light.position.set(-3,2,4);
+ scene.add(light);
+
+ const earth=new THREE.Group();
+ scene.add(earth);
+
+ const DEG=Math.PI/180;
+ const home={lat:28.6139,lon:77.2090};
+
+ function point(lat,lon,r=1){
+  const a=lat*DEG,b=lon*DEG;
+  return new THREE.Vector3(
+   r*Math.cos(a)*Math.sin(b),
+   r*Math.sin(a),
+   r*Math.cos(a)*Math.cos(b)
+  );
+ }
+
+ /* OCEAN */
+ earth.add(new THREE.Mesh(
+  new THREE.SphereGeometry(1,128,96),
+  new THREE.MeshPhongMaterial({
+   color:0x061426,
+   transparent:true,
+   opacity:.72,
+   shininess:75,
+   specular:0x267cc2
+  })
+ ));
+
+ /* ATMOSPHERE */
+ earth.add(new THREE.Mesh(
+  new THREE.SphereGeometry(1.025,96,64),
+  new THREE.MeshBasicMaterial({
+   color:0x168dff,
+   transparent:true,
+   opacity:.2,
+   side:THREE.BackSide
+  })
+ ));
+
+ /* GRID */
+ const gridMaterial=new THREE.LineBasicMaterial({
+  color:0x2686c9,transparent:true,opacity:.29
+ });
+
+ for(let lat=-80;lat<=80;lat+=10){
+  const pts=[];
+  for(let lon=0;lon<=360;lon+=2)pts.push(point(lat,lon,1.003));
+  earth.add(new THREE.Line(
+   new THREE.BufferGeometry().setFromPoints(pts),gridMaterial
+  ));
+ }
+ for(let lon=0;lon<360;lon+=10){
+  const pts=[];
+  for(let lat=-90;lat<=90;lat+=2)pts.push(point(lat,lon,1.003));
+  earth.add(new THREE.Line(
+   new THREE.BufferGeometry().setFromPoints(pts),gridMaterial
+  ));
+ }
+
+ /* COUNTRY DATA */
+ const countryNotes={
+  'India':'Our home market and sourcing base for carefully selected agricultural produce.',
+  'United Arab Emirates':'A key Gulf destination for Indian rice, onions, spices and dry fruits.',
+  'Sri Lanka':'A nearby South Asian market for dependable Indian agricultural exports.',
+  'Malaysia':'A Southeast Asian destination for Indian spices, rice and pantry essentials.',
+  'Singapore':'A regional distribution and trading hub connecting Indian produce with global buyers.',
+  'Nepal':'A neighbouring market connected to India through close trade and supply networks.',
+  'Bangladesh':'A neighbouring destination for agricultural and food commodity trade.',
+  'Thailand':'A Southeast Asian market with strong culinary interest in rice and spices.'
+ };
+
+ const countryImages={
+  'India':'https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=1000&auto=format&fit=crop',
+  'United Arab Emirates':'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=1000&auto=format&fit=crop',
+  'Sri Lanka':'https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=1000&auto=format&fit=crop',
+  'Malaysia':'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=1000&auto=format&fit=crop',
+  'Singapore':'https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=1000&auto=format&fit=crop',
+  'Nepal':'https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=1000&auto=format&fit=crop',
+  'Bangladesh':'https://images.unsplash.com/photo-1592997571659-0b21ff64313b?w=1000&auto=format&fit=crop',
+  'Thailand':'https://images.unsplash.com/photo-1528181304800-259b08848526?w=1000&auto=format&fit=crop'
+ };
+
+ const fillColors={
+  'India':0x1468a8,
+  'United Arab Emirates':0x18a88a,
+  'Sri Lanka':0xd49b28,
+  'Malaysia':0x8c5bd6,
+  'Singapore':0x2b9fc4,
+  'Nepal':0xd66b43,
+  'Bangladesh':0x4d9b62,
+  'Thailand':0xc45b87
+ };
+
+ const countryMeshes=[];
+ const borderMaterial=new THREE.LineBasicMaterial({
+  color:0x55caff,transparent:true,opacity:.85
+ });
+
+ function addCountryFill(feature){
+  const props=feature.properties||{};
+  const name=props.ADMIN||props.name||props.NAME;
+  if(!fillColors[name]||!feature.geometry)return;
+
+  const geom=feature.geometry;
+  const polygons=geom.type==='Polygon'?[geom.coordinates]:
+   geom.type==='MultiPolygon'?geom.coordinates:[];
+
+  polygons.forEach(poly=>{
+   if(!poly[0]||poly[0].length<4)return;
+
+   const shape=new THREE.Shape();
+   poly[0].forEach((c,i)=>{
+    if(i===0)shape.moveTo(c[0],c[1]);
+    else shape.lineTo(c[0],c[1]);
+   });
+
+   for(let h=1;h<poly.length;h++){
+    const hole=new THREE.Path();
+    poly[h].forEach((c,i)=>{
+     if(i===0)hole.moveTo(c[0],c[1]);
+     else hole.lineTo(c[0],c[1]);
+    });
+    shape.holes.push(hole);
+   }
+
+   const geometry=new THREE.ShapeGeometry(shape,3);
+   const attr=geometry.attributes.position;
+
+   for(let i=0;i<attr.count;i++){
+    const v=point(attr.getY(i),attr.getX(i),1.009);
+    attr.setXYZ(i,v.x,v.y,v.z);
+   }
+   geometry.computeVertexNormals();
+
+   const mesh=new THREE.Mesh(
+    geometry,
+    new THREE.MeshBasicMaterial({
+     color:fillColors[name],
+     transparent:true,
+     opacity:.7,
+     side:THREE.DoubleSide,
+     depthWrite:false,
+     polygonOffset:true,
+     polygonOffsetFactor:-2
+    })
+   );
+
+   mesh.userData={country:name};
+   earth.add(mesh);
+   countryMeshes.push(mesh);
+  });
+ }
+
+ function addCountryBorders(data){
+  data.features.forEach(feature=>{
+   addCountryFill(feature);
+   const geom=feature.geometry;
+   if(!geom)return;
+
+   const polygons=geom.type==='Polygon'?[geom.coordinates]:
+    geom.type==='MultiPolygon'?geom.coordinates:[];
+
+   polygons.forEach(poly=>{
+    poly.forEach(ring=>{
+     const pts=ring.map(c=>point(c[1],c[0],1.006));
+     if(pts.length>1){
+      earth.add(new THREE.Line(
+       new THREE.BufferGeometry().setFromPoints(pts),
+       borderMaterial
+      ));
+     }
+    });
+   });
+  });
+ }
+
+ fetch('https://raw.githubusercontent.com/datasets/geo-countries/master/data/countries.geojson')
+  .then(r=>{if(!r.ok)throw Error('Country map unavailable');return r.json()})
+  .then(addCountryBorders)
+  .catch(e=>console.warn(e));
+
+ /* INDIA START VIEW */
+ const indiaPoint=point(home.lat,home.lon,1.018);
+ const homeMarker=new THREE.Mesh(
+  new THREE.SphereGeometry(.012,16,12),
+  new THREE.MeshBasicMaterial({color:0xff5265})
+ );
+ homeMarker.position.copy(indiaPoint);
+ earth.add(homeMarker);
+
+ /* LABELS */
+ function makeLabel(text){
+  const c=document.createElement('canvas');
+  c.width=512;c.height=100;
+  const ctx=c.getContext('2d');
+  ctx.font='bold 48px Arial';
+  ctx.fillStyle='#d7f1ff';
+  ctx.shadowColor='#168dff';
+  ctx.shadowBlur=16;
+  ctx.fillText(text,8,65);
+  const texture=new THREE.CanvasTexture(c);
+  const sprite=new THREE.Sprite(new THREE.SpriteMaterial({
+   map:texture,transparent:true,depthTest:true
+  }));
+  sprite.scale.set(.44,.086,1);
+  return sprite;
+ }
+
+ const indiaLabel=makeLabel('INDIA');
+ indiaLabel.position.copy(indiaPoint.clone().multiplyScalar(1.13));
+ earth.add(indiaLabel);
+
+ const destinations=[
+  {name:'DUBAI',country:'United Arab Emirates',lat:25.2048,lon:55.2708},
+  {name:'SRI LANKA',country:'Sri Lanka',lat:6.9271,lon:79.8612},
+  {name:'MALAYSIA',country:'Malaysia',lat:3.1390,lon:101.6869},
+  {name:'SINGAPORE',country:'Singapore',lat:1.3521,lon:103.8198},
+  {name:'NEPAL',country:'Nepal',lat:27.7172,lon:85.3240},
+  {name:'BANGLADESH',country:'Bangladesh',lat:23.8103,lon:90.4125},
+  {name:'THAILAND',country:'Thailand',lat:13.7563,lon:100.5018}
+ ];
+
+ function makeArc(a,b){
+  const angle=a.angleTo(b);
+  const mid=a.clone().add(b).normalize()
+   .multiplyScalar(1+Math.min(.18,angle*.075));
+  return new THREE.QuadraticBezierCurve3(a,mid,b);
+ }
+
+ const routes=[];
+ const routeMarkers=[];
+
+ destinations.forEach(dest=>{
+  const end=point(dest.lat,dest.lon,1.018);
+  const curve=makeArc(indiaPoint,end);
+  routes.push({curve,dest});
+
+  earth.add(new THREE.Line(
+   new THREE.BufferGeometry().setFromPoints(curve.getPoints(100)),
+   new THREE.LineBasicMaterial({
+    color:0xff5265,transparent:true,opacity:.55
+   })
+  ));
+
+  const marker=new THREE.Mesh(
+   new THREE.SphereGeometry(.009,12,10),
+   new THREE.MeshBasicMaterial({color:0xff6477})
+  );
+  marker.position.copy(end);
+  marker.userData={country:dest.country};
+  earth.add(marker);
+  routeMarkers.push(marker);
+
+  const label=makeLabel(dest.name);
+  label.position.copy(end.clone().multiplyScalar(1.14));
+  earth.add(label);
+ });
+
+ /* COUNTRY POPUP */
+ const popup=document.getElementById('countryPopup');
+ const popupTitle=document.getElementById('countryPopupTitle');
+ const popupText=document.getElementById('countryPopupText');
+ const popupImage=document.getElementById('countryPopupImage');
+
+ function showPopup(country,x,y){
+  popupTitle.textContent=country;
+  popupText.textContent=countryNotes[country]||'An international destination for Indian agricultural exports.';
+  popupImage.src=countryImages[country]||countryImages.India;
+  popup.style.display='block';
+
+  const rect=stage.getBoundingClientRect();
+  const w=Math.min(430,window.innerWidth-28);
+  popup.style.left=Math.max(14,Math.min(rect.width-w-14,x+18))+'px';
+  popup.style.top=Math.max(14,Math.min(rect.height-330,y+18))+'px';
+ }
+
+ document.getElementById('closeCountryPopup').onclick=()=>{
+  popup.style.display='none';
+ };
+
+ /* CLICK AND DRAG */
+ const canvas=renderer.domElement;
+ const raycaster=new THREE.Raycaster();
+ const mouse=new THREE.Vector2();
+ let dragging=false;
+ let moved=false;
+ let lastX=0,lastY=0;
+ let pointerInside=false;
+
+ canvas.addEventListener('pointerenter',()=>pointerInside=true);
+ canvas.addEventListener('pointerleave',()=>pointerInside=false);
+
+ canvas.addEventListener('pointerdown',e=>{
+  dragging=true;moved=false;
+  lastX=e.clientX;lastY=e.clientY;
+  canvas.setPointerCapture(e.pointerId);
+ });
+
+ canvas.addEventListener('pointermove',e=>{
+  if(!dragging)return;
+  const dx=e.clientX-lastX;
+  const dy=e.clientY-lastY;
+  if(Math.abs(dx)+Math.abs(dy)>2)moved=true;
+  earth.rotation.y+=dx*.006;
+  earth.rotation.x=Math.max(-1.3,Math.min(1.3,earth.rotation.x+dy*.004));
+  lastX=e.clientX;lastY=e.clientY;
+ });
+
+ canvas.addEventListener('pointerup',e=>{
+  if(!dragging)return;
+  dragging=false;
+  if(moved)return;
+
+  const rect=canvas.getBoundingClientRect();
+  mouse.x=((e.clientX-rect.left)/rect.width)*2-1;
+  mouse.y=-((e.clientY-rect.top)/rect.height)*2+1;
+  raycaster.setFromCamera(mouse,camera);
+
+  const hits=raycaster.intersectObjects(
+   [...countryMeshes,...routeMarkers],false
+  );
+
+  if(hits.length){
+   showPopup(
+    hits[0].object.userData.country,
+    e.clientX-rect.left,
+    e.clientY-rect.top
+   );
+  }else{
+   popup.style.display='none';
+  }
+ });
+ canvas.addEventListener('pointercancel',()=>dragging=false);
+
+ /* PLANE */
+ const plane=document.createElement('span');
+ plane.className='flight-icon material-symbols-rounded';
+ plane.textContent='flight';
+ plane.setAttribute('aria-hidden','true');
+ stage.appendChild(plane);
+
+ /* STORY CHAPTERS */
+ const stories=[
+  {
+   country:'United Arab Emirates',
+   label:'DUBAI · UAE · EXPORT STORY',
+   title:'Onions, sourced with care.',
+   product:'Premium Onions',
+   description:'Firm, carefully graded onions selected for freshness, quality and dependable export handling.',
+   image:'https://images.unsplash.com/photo-1508747703725-719777637510?w=1400&auto=format&fit=crop',
+   lat:25.2048,lon:55.2708
+  },
+  {
+   country:'Sri Lanka',
+   label:'SRI LANKA · EXPORT STORY',
+   title:'Rice for every table.',
+   product:'Premium Indian Rice',
+   description:'Aromatic, quality-checked rice varieties prepared for consistent cooking performance and reliable supply.',
+   image:'https://images.unsplash.com/photo-1586201375761-83865001e31c?w=1400&auto=format&fit=crop',
+   lat:6.9271,lon:79.8612
+  },
+  {
+   country:'Malaysia',
+   label:'MALAYSIA · EXPORT STORY',
+   title:'A world of Indian spices.',
+   product:'Whole & Ground Spices',
+   description:'Vibrant spices selected for aroma, colour and flavour, packed to preserve their character on the journey.',
+   image:'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=1400&auto=format&fit=crop',
+   lat:3.1390,lon:101.6869
+  },
+  {
+   country:'Thailand',
+   label:'THAILAND · EXPORT STORY',
+   title:'Naturally rich dry fruits.',
+   product:'Premium Dry Fruits',
+   description:'A curated range of nutritious dry fruits, sorted and packed for freshness and everyday enjoyment.',
+   image:'https://images.unsplash.com/photo-1608797178974-15b35a64ede9?w=1400&auto=format&fit=crop',
+   lat:13.7563,lon:100.5018
+  }
+ ];
+
+ const storyCard=document.getElementById('storyCard');
+ const storyKicker=document.getElementById('storyKicker');
+ const storyTitle=document.getElementById('storyTitle');
+ const storyDescription=document.getElementById('storyDescription');
+ const storyThumb=document.getElementById('storyThumb');
+ const storyProduct=document.getElementById('storyProduct');
+ const storyDestination=document.getElementById('storyDestination');
+ const storyImage=document.getElementById('storyImage');
+ const scrollHint=document.getElementById('scrollHint');
+
+ let progress=0;
+ let activeIndex=-1;
+ let targetQuaternion=new THREE.Quaternion();
+ let targetZoom=3.8;
+ let currentZoom=3.8;
+ let userInteracting=false;
+ let interactionTimer;
+
+ function setStory(index){
+  if(index===activeIndex)return;
+  activeIndex=index;
+
+  const story=stories[index];
+  storyKicker.textContent=story.label;
+  storyTitle.textContent=story.title;
+  storyDescription.textContent=story.description;
+  storyProduct.textContent=story.product;
+  storyDestination.textContent='INDIA → '+story.country.toUpperCase();
+
+  storyThumb.src=story.image;
+  storyThumb.alt=story.product;
+  storyImage.src=story.image;
+  storyImage.alt=story.product;
+
+  storyCard.classList.remove('visible');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   storyCard.classList.add('visible');
+  }));
+ }
+
+ function updateScroll(){
+  const rect=section.getBoundingClientRect();
+  const maxScroll=section.offsetHeight-stage.clientHeight;
+  progress=Math.max(0,Math.min(1,-rect.top/Math.max(1,maxScroll)));
+
+  const chapter=progress*stories.length;
+  const index=Math.min(stories.length-1,Math.floor(chapter));
+  const local=chapter-index;
+  const story=stories[index];
+
+  setStory(index);
+
+  /*
+   Each chapter:
+   0.00-0.22: pull back and turn to new country
+   0.22-0.55: fly in close to the country
+   0.55-1.00: hold close while product card is displayed
+  */
+
+  const turnProgress=Math.max(0,Math.min(1,local/.22));
+  const zoomProgress=Math.max(0,Math.min(1,(local-.22)/.33));
+
+  const targetDirection=point(story.lat,story.lon,1).normalize();
+  const frontDirection=new THREE.Vector3(0,0,1);
+
+  targetQuaternion.setFromUnitVectors(targetDirection,frontDirection);
+
+  const easedZoom=zoomProgress*zoomProgress*(3-2*zoomProgress);
+  targetZoom=3.8-(3.8-1.28)*easedZoom;
+
+  /* Story card drops in after the camera reaches the destination */
+  storyCard.classList.toggle('visible',local>.49);
+
+  scrollHint.style.opacity=local>.49?'0':'1';
+ }
+
+ window.addEventListener('scroll',updateScroll,{passive:true});
+ updateScroll();
+
+ /* RESIZE */
+ function resize(){
+  const w=stage.clientWidth;
+  const h=stage.clientHeight;
+  if(!w||!h)return;
+  camera.aspect=w/h;
+  camera.updateProjectionMatrix();
+  renderer.setSize(w,h,false);
+ }
+ window.addEventListener('resize',resize);
+ resize();
+
+ /* ANIMATION */
+ let previous=performance.now();
+
+ function animate(now){
+  requestAnimationFrame(animate);
+  const dt=Math.min((now-previous)/1000,.04);
+  previous=now;
+
+  if(!dragging){
+   earth.quaternion.slerp(targetQuaternion,.055);
+  }
+
+  currentZoom+=(targetZoom-currentZoom)*.055;
+  camera.position.z=currentZoom;
+
+  if(progress<.005&&!pointerInside&&!dragging){
+   earth.rotation.y+=dt*.018;
+  }
+
+  /* Plane follows current chapter's destination route */
+  const chapter=Math.min(progress*stories.length,stories.length-.0001);
+  const index=Math.min(stories.length-1,Math.floor(chapter));
+  const local=chapter-index;
+  const story=stories[index];
+
+  const route=routes.find(r=>r.dest.country===story.country)||routes[0];
+
+  const travel=Math.max(0,Math.min(1,(local-.10)/.65));
+  const t=travel*travel*(3-2*travel);
+
+  const localPos=route.curve.getPoint(t);
+  const tangent=route.curve.getTangent(t).normalize();
+
+  const worldPos=earth.localToWorld(localPos.clone());
+  const worldAhead=earth.localToWorld(
+   localPos.clone().add(tangent.clone().multiplyScalar(.015))
+  );
+
+  const projected=worldPos.clone().project(camera);
+  const projectedAhead=worldAhead.clone().project(camera);
+
+  const canvasRect=canvas.getBoundingClientRect();
+  const stageRect=stage.getBoundingClientRect();
+
+  const x=(projected.x*.5+.5)*canvasRect.width;
+  const y=(-projected.y*.5+.5)*canvasRect.height;
+
+  const ax=(projectedAhead.x*.5+.5)*canvasRect.width;
+  const ay=(-projectedAhead.y*.5+.5)*canvasRect.height;
+
+  const angle=Math.atan2(ay-y,ax-x)*180/Math.PI;
+
+  const visible=
+   progress>.001 &&
+   local<.53 &&
+   projected.z<1 &&
+   projected.z>-1;
+
+  plane.style.display=visible?'block':'none';
+  plane.style.left=x+'px';
+  plane.style.top=y+'px';
+  plane.style.transform=
+   `translate(-50%,-50%) rotate(${angle+90}deg)`;
+
+  renderer.render(scene,camera);
+ }
+
+ requestAnimationFrame(animate);
+})();
+
+/* =========================================
+   PRODUCT CARD REVEALS
+========================================= */
+(function(){
+ const cards=document.querySelectorAll('.product-card');
+
+ if(!('IntersectionObserver'in window)){
+  cards.forEach(card=>card.classList.add('show'));
+  return;
+ }
+
+ const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting){
+    entry.target.classList.add('show');
+    observer.unobserve(entry.target);
+   }
+  });
+ },{threshold:.15});
+
+ cards.forEach((card,i)=>{
+  card.style.transitionDelay=(i%2)*140+'ms';
+  observer.observe(card);
+ });
+})();
+</script>
+
+</body>
+</html>
